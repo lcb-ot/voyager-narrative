@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voyager — Narrative Craft &amp; Real-Time — Voyager 跑团</title>
+<style>
+:root{
+  --bg:#f4efe4; --panel:#fbf7ee; --ink:#241d15; --dim:#6b5f4d; --line:#d9cdb6;
+  --accent:#8a5a2b; --accent2:#3d5a54; --star:#b8860b;
+  --term-bg:#1c1712; --term-ink:#e8dcc4; --term-dim:#a89778;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15120d; --panel:#1e1a13; --ink:#ece3d2; --dim:#a89a80; --line:#3a3327;
+  --accent:#d69a5c; --accent2:#7fb0a4; --star:#e6c15c;
+  --term-bg:#0f0c08; --term-ink:#e8dcc4; --term-dim:#9a8a6c;
+}}
+:root[data-theme=light]{
+  --bg:#f4efe4; --panel:#fbf7ee; --ink:#241d15; --dim:#6b5f4d; --line:#d9cdb6;
+  --accent:#8a5a2b; --accent2:#3d5a54; --star:#b8860b;
+  --term-bg:#1c1712; --term-ink:#e8dcc4; --term-dim:#a89778;
+}
+:root[data-theme=dark]{
+  --bg:#15120d; --panel:#1e1a13; --ink:#ece3d2; --dim:#a89a80; --line:#3a3327;
+  --accent:#d69a5c; --accent2:#7fb0a4; --star:#e6c15c;
+  --term-bg:#0f0c08; --term-ink:#e8dcc4; --term-dim:#9a8a6c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-bottom:28px}
+nav.top .inner{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+nav.top .brand{font-weight:700;margin-right:auto;letter-spacing:.02em}
+nav.top a{color:var(--dim);text-decoration:none;font-size:.92rem;padding:2px 0;border-bottom:2px solid transparent}
+nav.top a:hover{color:var(--ink)}
+nav.top a.here{color:var(--accent);border-bottom-color:var(--accent)}
+header.hero{padding:26px 0 8px}
+.kicker{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-family:ui-sans-serif,system-ui,sans-serif}
+h1{font-size:2.1rem;margin:.15em 0 .1em;line-height:1.15}
+.tagline{font-size:1.18rem;color:var(--dim);margin:.2em 0 1em;max-width:60ch}
+.meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--dim);
+  display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta a{color:var(--accent)}
+h2{font-size:1.32rem;margin:2.2em 0 .5em;padding-bottom:.2em;border-bottom:1px solid var(--line)}
+ul.explore{padding-left:0;list-style:none;margin:.5em 0}
+ul.explore li{padding:.35em 0 .35em 1.5em;position:relative}
+ul.explore li:before{content:'⚓';position:absolute;left:0;color:var(--accent2);font-size:.9em}
+ul.explore b{color:var(--ink)}
+pre.term{background:var(--term-bg);color:var(--term-ink);border-radius:10px;padding:18px 20px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.83rem;line-height:1.5;
+  box-shadow:0 2px 24px rgba(0,0,0,.28);border:1px solid #000}
+pre.term .c{color:var(--term-dim)}
+.frame-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.12);background:#fff}
+.frame-wrap iframe{display:block;width:100%;height:560px;border:0;background:#fff}
+.cta{display:inline-flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;text-decoration:none;
+  font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;padding:12px 22px;border-radius:8px;font-size:1.05rem;margin:.4em 0}
+.cta:hover{filter:brightness(1.08)}
+.note{color:var(--dim);font-size:.95rem;font-style:italic}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:.9rem}
+footer a{color:var(--accent)}
+.sib{display:flex;flex-wrap:wrap;gap:10px;margin:.6em 0}
+.sib a{border:1px solid var(--line);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--ink);font-size:.92rem}
+.sib a:hover{border-color:var(--accent);color:var(--accent)}
+</style><script>
+(function(){var t=localStorage.getItem('voyager-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();
+</script></head><body>
+<nav class="top"><div class="inner"><span class="brand">⚓ Voyager 跑团</span><a href="https://lcb-ot.github.io/voyager-mvp/" class="">MVP</a><a href="https://lcb-ot.github.io/voyager-deepsim/" class="">Deep Sim</a><a href="https://lcb-ot.github.io/voyager-narrative/" class="here">Narrative</a><a href="https://lcb-ot.github.io/voyager-web/" class="">Web (live)</a><a href="https://lcb-ot.github.io/voyager/" class="">Combined ★</a></div></nav>
+<div class="wrap"><header class="hero">
+<div class="kicker">Iteration C · the story-craft bet</div>
+<h1>Voyager — Narrative Craft &amp; Real-Time</h1>
+<p class="tagline">Shape emergent events into a told story: Dan Harmon&#x27;s circle, a multiplayer flashback loop, and a Gazette that mails itself as it happens.</p>
+<div class="meta"><a href="https://github.com/lcb931023/on-that-day/tree/iter/voyager-narrative">branch: iter/voyager-narrative</a> <span>seed 7 · offline (deterministic)</span></div>
+</header>
+<h2>What this iteration explores</h2><ul class="explore">
+<li><b>Dan Harmon's eight-beat story circle</b>, mapped onto real turning points of the voyage — it shapes both the narration's framing <i>and</i> the storyteller's incident pacing.</li>
+<li>A multiplayer <b>session / scene-handoff + flashback</b> loop: live autonomously, then take the wheel and roleplay, with flashbacks that make your past matter.</li>
+<li><b>Scheduled real-time artifact delivery</b> — the &ldquo;mails you a newspaper as the voyage happens&rdquo; angle.</li>
+</ul>
+<h2>A signature run</h2>
+<pre class="term"><span class="c">$ node src/cli.js story --to 1771-07-10 --seed 7   # Harmon story circle</span>
+
+┌─ Beat 1/8 · YOU · &quot;A Ship at Peace&quot;  1768-08-26 → 1768-09-18  (the character in a zone of comfort)
+┌─ Beat 2/8 · NEED · &quot;The Want&quot;  1768-09-20 → 1769-01-10  (they want something)
+┌─ Beat 3/8 · GO · &quot;Into the Unfamiliar&quot;  1769-01-11 → 1769-01-18  (they enter an unfamiliar situation)
+┌─ Beat 4/8 · SEARCH · &quot;Learning the New World&quot;  1769-01-26 → 1769-05-19  (adapting to it)
+┌─ Beat 5/8 · FIND · &quot;The Thing Itself&quot;  1769-06-03 → 1769-07-13  (getting what they wanted)
+┌─ Beat 6/8 · TAKE · &quot;The Heavy Price&quot;  1769-08-09 → 1771-03-08  (paying a heavy price for it)
+┌─ Beat 7/8 · RETURN · &quot;Homeward Water&quot;  1771-03-20 → 1771-06-30  (returning to the familiar situation)
+┌─ Beat 8/8 · CHANGE · &quot;Having Changed&quot;  1771-07-01 → 1771-07-10  (having changed)
+
+<span class="c">  ── first chapter in full ──</span>
+
+┌─ Beat 1/8 · YOU · &quot;A Ship at Peace&quot;  1768-08-26 → 1768-09-18  (the character in a zone of comfort)
+  With England still astern and not yet missed — 1768-08-26 to 1768-09-18, settled,
+  domestic, the rhythm of familiar duty.
+  August 26, 1768. Since the last glass off the Bay of Biscay, the people in good heart.
+  HMS Endeavour departs Plymouth with 94 souls to observe the Transit of Venus. First part
+  fresh Breezes and Cloudy, remainder little wind and Clear. At 2 p.m. got under Sail and
+  put to Sea, having on board 94 Persons, including Officers, Seamen, Gentlemen, and their
+  Servants; near 18 Months&#x27; Provisions, 10 Carriage Guns, 12 Swivels, with good Store of
+  Ammunition and Stores of all kinds. … Tupaia won at dice off Joseph Banks. John
+  Ravenhill won at dice off John Gore. Tom Rossiter won at dice off Tupaia. Stephen
+  Forwood won at dice off Richard Orton.
+
+  August 27, 1768. With the ship becalmed off the Bay of Biscay, the people in good heart.
+  First part Light Airs and Clear weather, remainder fresh breezes and Cloudy. Berthed the
+  Ship&#x27;s Company, Mustered the Chests and Stove all that were unnecessary. Wind
+  North-West, North-East, South-East; course South-West; distance 77 miles; latitude 48
+  degrees 42 minutes North, longitude 6 degrees 49 minutes West; … Joseph Banks won at
+  dice off Tupaia. Sam Evans won at dice off Richard Orton.
+
+  August 28, 1768. Since the last glass off the Bay of Biscay, the people in good heart.
+  Former part fresh Gales and Hazey with rain; remainder a Moderate breeze and Cloudy.
+  Wind Easterly; course South 48 degrees West; distance 130 miles; latitude 47 degrees 16
+  minutes North, longitude 9 degrees 7 minutes West; at noon Lizard North 40 degrees 5
+  minutes East; 69 leagues. Tupaia won at dice off Joseph Banks. Dr. Daniel Solander won
+  at dice off James Magra. Richard Orton won at dice off Robert Molyneux.
+
+  August 29, 1768. This day off the Bay of Biscay, the people in good heart. Light Airs
+  and Hazey the Most part of these 24 hours with some Rain. Wind North-Westerly; course
+  South 21 degrees West; distance 41 miles; latitude 46 degrees 38 minutes North,
+  longitude 9 degrees 29 minutes West; at noon, Lizard North 37 degrees 45 minutes East,
+  86 leagues. Joseph Banks won at dice off Jonathan Monkhouse. Robert Molyneux won at dice
+  off Zachary Hicks.
+
+  August 30, 1768. Under a squally sky off the Bay of Biscay, the people in good heart.
+  Fresh Gales all these 24 Hours. At 1/2 past 1 p.m. Spoke with His Majesty&#x27;s Ship
+  Guardaloupe; at 6 Close Reeft the Topsails, and got down the Top Gallant Yards. Wind
+  Westerly; course South 27 degrees West; distance 33 miles; latitude 46 degrees 9 minutes
+  North, longitude 9 degrees 52 minutes West; … Nicholas Young won at dice off Tupaia. Sam
+  Evans won at dice off Lt. James Cook.
+
+
+
+<span class="c">$ node src/cli.js session --to 1769-10-15 --seed 7 --pc &quot;Mary Blackwood:Surgeon&quot;</span>
+
+
+🎭 SESSION HANDOFF — Mary Blackwood
+Opening session — walking in from the top of the voyage.
+
+February 20, 1769 — Cape Horn &amp; the open Pacific
+  Under a leaden sky off Cape Horn &amp; the open Pacific, the people in good heart. Moderate
+  breezes and fine weather the greater part of this day, and the Sea very smooth. Found by
+  repeated trials that the South point of the Dipping Needle Dip&#x27;d 65 degrees 52 minutes
+  below the Horizon. Wind Westerly; course South 65 degrees West; distance 58 miles; … A
+  hard blow off Cape Horn &amp; the open Pacific kept all hands at the pumps. Stephen Forwood
+  won at dice off Dr. Daniel Solander. Joseph Banks won at dice off Jonathan Monkhouse.
+  James Magra won at dice off Richard Orton.
+
+Mary Blackwood&#x27;s autonomous thread since the last session:
+  October 4, 1769 — Mary Blackwood fell from the rigging and lies stove-in below.
+  September 15, 1768 — Mary Blackwood went ashore at Madeira.
+  December 3, 1768 — Mary Blackwood went ashore at Rio de Janeiro.
+
+You take the wheel. (non-interactive/--auto: auto-playing a scripted round so the loop is verifiable offline)
+
+— Mary Blackwood (Surgeon) —
+  → declares: pushes hard on doctor to turn the scene
+  → roll Doctor [1,4,3] = PARTIAL  you get it, but at a cost — +1 stress, some rest spent.
+  — Flashback to January 18, 1769, Tierra del Fuego: you had quietly arranged for exactly this, back at the last port call
+     stress +0 (now 0/9) — the stashed supplies pay off (health +0.12)
+
+— End of session —
+  Mary Blackwood: mood 0.61  health 1.00  stress 1/9
+  Checkpoint saved → /home/hermes/workspace/voyager-iter-narrative/voyager/output/session-7-Mary_Blackwood.json
+  Next session&#x27;s handoff will start right after 1769-10-17.
+
+</pre>
+<h2>The Gazette it prints</h2>
+<p class="note">A period broadsheet the game generates from the run — real dispatches of record woven with the crew's own emergent exploits.</p>
+<div class="frame-wrap"><iframe src="./gazette.html" title="The Endeavour Gazette" loading="lazy"></iframe></div>
+<footer>
+<p>One of five parallel builds of <b>Voyager 跑团</b> — an AI × human tabletop-RPG layer on <a href="https://github.com/lcb931023/on-that-day">on-that-day</a>'s Voyage Mode, anchored to Cook's real Endeavour journal. See the others:</p>
+<div class="sib"><a href="https://lcb-ot.github.io/voyager-mvp/">MVP →</a><a href="https://lcb-ot.github.io/voyager-deepsim/">Deep Sim →</a><a href="https://lcb-ot.github.io/voyager-web/">Web (live) →</a><a href="https://lcb-ot.github.io/voyager/">Combined ★ →</a></div>
+</footer></div></body></html>
